@@ -72,6 +72,7 @@ import_mics_with_metadata = function(data, mic_column, metadata_columns = NULL, 
                                      low_con = NULL,
                                      high_con = NULL,
                                      concentration_by_covariate = NULL){
+  scale = normalize_scale(scale)
   mic_col = data %>% select(all_of(mic_column)) %>% pull() %>% as.character()
   if(!is.null(metadata_columns)){
     metadata_col = data %>% select(all_of(metadata_columns))
@@ -109,7 +110,9 @@ import_mics_with_metadata = function(data, mic_column, metadata_columns = NULL, 
 
   if(!"low_con" %in% present){
     df = df %>% mutate(low_con = case_when(
-      min(left_bound, na.rm = TRUE) == -Inf ~ min(right_bound, na.rm = TRUE),
+      # left-censored values have left_bound -Inf on the log scale, 0 on the MIC scale
+      min(left_bound, na.rm = TRUE) == -Inf |
+        (scale == "MIC" & min(left_bound, na.rm = TRUE) == 0) ~ min(right_bound, na.rm = TRUE),
       TRUE ~ min(left_bound, na.rm = TRUE)
     ))
   }
