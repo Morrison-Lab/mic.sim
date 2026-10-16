@@ -43,8 +43,9 @@ prep_sim_data_for_em(
 }
 \value{
 A tibble with columns obs_id, the covariate_names columns, the time
-  column, left_bound and right_bound (on the log2 scale), low_con, and
-  high_con, plus observed_value and comp if keep_truth is TRUE.
+  column, left_bound, right_bound, low_con and high_con (all on the log2
+  scale, with "scale" attribute "log"), plus observed_value and comp if
+  keep_truth is TRUE.
 }
 \description{
 Intermediate function to prepare simulated data for use in EM algorithm:

@@ -60,6 +60,17 @@ test_that("add_scale normalizes scale names and rejects bad ones", {
   expect_error(add_scale(df, "linear"), "Invalid value of scale")
 })
 
+test_that("prep_sim_data_for_em puts MIC-scale simulations on the log2 scale once", {
+  from_mic = prep_sim_data_for_em(sim_two_component_data(scale = "MIC"))
+  from_log = prep_sim_data_for_em(sim_two_component_data(scale = "log"))
+
+  expect_equal(attr(from_mic, "scale"), "log")
+  expect_equal(from_mic$left_bound, from_log$left_bound)
+  expect_equal(from_mic$low_con, from_log$low_con)
+  expect_equal(from_mic$high_con, from_log$high_con)
+  expect_equal(set_scale_log(from_mic, NULL)$left_bound, from_log$left_bound)
+})
+
 test_that("invalid arguments raise errors instead of passing silently", {
   expect_error(write_all_formulas("t", c(3, 3), NULL, model = "nonsense"),
                "Please use 'surv' or 'polynomial'")

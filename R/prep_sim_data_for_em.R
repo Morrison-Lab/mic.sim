@@ -18,8 +18,9 @@
 #' @param high_con_name String, name of the column in data.sim containing the highest tested concentration
 #'
 #' @return A tibble with columns obs_id, the covariate_names columns, the time
-#'   column, left_bound and right_bound (on the log2 scale), low_con, and
-#'   high_con, plus observed_value and comp if keep_truth is TRUE.
+#'   column, left_bound, right_bound, low_con and high_con (all on the log2
+#'   scale, with "scale" attribute "log"), plus observed_value and comp if
+#'   keep_truth is TRUE.
 #' @export
 #'
 #' @importFrom magrittr %>%
@@ -54,7 +55,9 @@ if(is.null(scale) && attr(data.sim, "scale") == "MIC")  {
       select(all_of(c(covariate_names, time)), left_bound = all_of(left_bound_name), right_bound = all_of(right_bound_name), low_con = all_of(low_con_name), high_con = all_of(high_con_name)) %>%
       mutate(obs_id = 1:n(),
              left_bound = log2(left_bound),
-             right_bound = log2(right_bound)) %>%
+             right_bound = log2(right_bound),
+           low_con = log2(low_con),
+           high_con = log2(high_con)) %>%
       relocate(obs_id, .before = everything())
     if(keep_truth){
       df <- cbind(df, truth) %>% tibble()
@@ -74,7 +77,9 @@ if(is.null(scale) && attr(data.sim, "scale") == "MIC")  {
     select(all_of(c(covariate_names, time)), left_bound = all_of(left_bound_name), right_bound = all_of(right_bound_name), low_con = all_of(low_con_name), high_con = all_of(high_con_name)) %>%
     mutate(obs_id = 1:n(),
            left_bound = log2(left_bound),
-           right_bound = log2(right_bound)) %>%
+           right_bound = log2(right_bound),
+           low_con = log2(low_con),
+           high_con = log2(high_con)) %>%
     relocate(obs_id, .before = everything())
     if(keep_truth){
       df <- cbind(df, truth) %>% tibble()
@@ -90,6 +95,10 @@ else if (scale == "log"){
   }
   }
   else{stop("Either (A.) set scale variable to MIC or log or (B.) data.sim should have a scale attribute of either MIC or log", call. = FALSE)}
+
+# every branch above returns log2-scale bounds and tested range, so a later
+# set_scale_log() must not log them again
+attr(df, "scale") <- "log"
 
 return(df)
 
