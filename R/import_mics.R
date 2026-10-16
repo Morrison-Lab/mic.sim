@@ -14,6 +14,8 @@
 #'
 #' @examples
 import_mics = function(mic_column, code_column = NULL, combination_agent = NULL, log_reg_value = FALSE, scale = "log", round = FALSE, include_mic_bounds = FALSE){
+  # accept the same scale names as add_scale(), so "log2" or "fold" are logged too
+  scale = normalize_scale(scale)
 
   if(!is.null(combination_agent) && combination_agent == 2 & is.null(code_column)){
     code_column = tibble(mic_column) %>% mutate(

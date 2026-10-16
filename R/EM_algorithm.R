@@ -591,6 +591,7 @@ add_scale = function(data, scale){
 }
 
 normalize_scale = function(scale){
+  if(length(scale) != 1){stop("scale must be a single value: 'log', 'fold', 'log2', or 'MIC'", call. = FALSE)}
   scale_modified = case_when(
     tolower(scale) %in% c("log", "fold", "log2") ~ "log",
     tolower(scale) %in% c("mic", "concentration") ~ "MIC",

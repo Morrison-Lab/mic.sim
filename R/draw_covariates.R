@@ -49,7 +49,7 @@ draw_numerical_covariate <- function(input, numerical_variable_vector){
   else if(numerical_variable_vector[2] == "uniform"){
     runif(nrow(input), min = as.numeric(numerical_variable_vector[3]), max = as.numeric(numerical_variable_vector[4]))
   }
-  else{warning("Invalid distribution, choose uniform or normal", call. = FALSE)}
+  else{stop("Invalid distribution, choose uniform or normal", call. = FALSE)}
 }
 
 

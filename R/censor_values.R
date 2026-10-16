@@ -73,7 +73,7 @@ else if(scale == "log"){
 
   return(df)
 }
-    else{warning("Choose scale: MIC or log", call. = FALSE)}
+    else{stop("Choose scale: MIC or log", call. = FALSE)}
   }
 
 

@@ -47,6 +47,8 @@ test_that("set_scale_log puts bounds and tested range on the log2 scale", {
 
   # already-log data is left alone, and converting twice is a no-op
   expect_equal(set_scale_log(converted, NULL)$left_bound, converted$left_bound)
+  # the CV path logs the folds, then fit_EM passes scale = "MIC" again
+  expect_equal(set_scale_log(converted, "MIC")$left_bound, converted$left_bound)
 })
 
 test_that("add_scale normalizes scale names and rejects bad ones", {
@@ -63,6 +65,9 @@ test_that("invalid arguments raise errors instead of passing silently", {
                "Please use 'surv' or 'polynomial'")
   expect_error(draw_covariates(tibble::tibble(x = 1:3), c("ordinal")),
                "Invalid type")
+  expect_error(draw_covariates(tibble::tibble(x = 1:3), c("numeric", "lognormal", "0", "1")),
+               "Invalid distribution")
+  expect_error(add_scale(tibble::tibble(x = 1), c("log", "MIC")), "single value")
 })
 
 test_that("imported MIC-scale data gets a finite tested range", {
@@ -76,6 +81,10 @@ test_that("imported MIC-scale data gets a finite tested range", {
   expect_equal(unique(mic_import$low_con), 0.25)
   expect_equal(set_scale_log(mic_import, NULL)$low_con, log_import$low_con)
   expect_equal(set_scale_log(mic_import, NULL)$high_con, log_import$high_con)
+
+  # scale aliases are accepted the same way add_scale() accepts them
+  expect_equal(import_mics_with_metadata(raw, "mic", "t", scale = "log2"), log_import)
+  expect_equal(import_mics_with_metadata(raw, "mic", "t", scale = "concentration"), mic_import)
 })
 
 test_that("maxiter_survreg reaches survreg", {
