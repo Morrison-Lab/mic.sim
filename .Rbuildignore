@@ -12,3 +12,5 @@
 ^data-raw$
 ^LICENSE\.md$
 ^example_data\.csv$
+^altdoc$
+^_quarto$
