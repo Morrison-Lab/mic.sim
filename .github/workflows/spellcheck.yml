@@ -17,4 +17,6 @@ permissions:
 
 jobs:
   spellcheck:
-    uses: Morrison-Lab/gha/.github/workflows/spellcheck.yml@v2
+    # @v3 carries the Ubuntu 26.04 (sudo-rs) fix from Morrison-Lab/gha#2482;
+    # the @v2 tag does not, and fails with "zero-length 'path' argument".
+    uses: Morrison-Lab/gha/.github/workflows/spellcheck.yml@v3

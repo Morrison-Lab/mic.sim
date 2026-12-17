@@ -96,6 +96,9 @@ log_reg <- function(data, split_by = "ecoff", data_type, drug, date_col, date_ty
 
 
 
+  # The split is compared against log2 MICs on both paths below.
+  log_divider = ceiling(log2(divider))
+
   if(data_type == "import"){
     df = import_mics((data %>% select(all_of(drug))) %>%
                        pull(drug)) %>%
@@ -113,10 +116,10 @@ log_reg <- function(data, split_by = "ecoff", data_type, drug, date_col, date_ty
           cens == "RC" ~ parse_number(as.character(mic_column)) * 2,
           TRUE ~ NaN
         )
-      )
+      ) %>%
+      mutate(mic = log2(mic)) # put imported MICs on the log2 scale used by possible_data
 
   } else if(data_type == "possible_data"){
-    log_divider = ceiling(log2(divider))
     df = df_temp %>% filter(c == 1) %>%
       mutate(
         cens = case_when(

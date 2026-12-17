@@ -12,3 +12,6 @@ mic.sim*.tgz
 .tmp.driveupload
 docs
 misc/Final Report Additions*
+_quarto/*
+!_quarto/_freeze/
+altdoc/freeze.rds

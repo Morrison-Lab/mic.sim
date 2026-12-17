@@ -85,6 +85,10 @@ EM_algorithm_reduced = function(
     likelihood_documentation = set_up_likelihood_matrix(max_it)
     possible_data = modify_bounds(possible_data)
 
+    # NULL until the first successful M step, so that a failure in the first
+    # iteration still returns a result instead of "object 'pi_model_new' not found"
+    pi_model_new = NULL
+
     possible_data = add_scale(possible_data, attr(visible_data, "scale"))
 
 
