@@ -2,8 +2,10 @@ Type: Package
 Package: mic.sim
 Title: Simulating and Fitting Models to MIC Data
 Version: 0.3.0
-Authors@R: 
-    person("Alec", "Michael", , "alec.j.michael@gmail.com", role = c("aut", "cre", "cph"))
+Authors@R: c(
+    person("Alec", "Michael", , "alec.j.michael@gmail.com", role = c("aut", "cre", "cph")),
+    person("Douglas Ezra", "Morrison", role = "aut")
+  )
 Description: Analyze minimum inhibitory concentration (MIC) data: import
     or simulate data, view the distribution, fit models, and visualize the
     fits. Models are latent Gaussian mixtures for interval-censored log2
