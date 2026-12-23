@@ -6,10 +6,7 @@
 #' @param ncomp number of components being fitted by the EM algorithm
 #' @inheritParams fit_mu_model
 #'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 check_survreg_iteration_maxout = function(mu_models, ncomp, maxiter_survreg){
   purrr::map(1:ncomp, ~(mu_models[[.x]]$iter[1] == maxiter_survreg)) %>% unlist %>% any %>% return()
 }

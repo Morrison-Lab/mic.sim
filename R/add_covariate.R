@@ -2,16 +2,10 @@
 #'
 #' adds the covariates based on the covariate_list and input vector
 #'
-#' @param covariate_list
-#' @param input
-#'
-#' @return
-#' @keywords internal
+#' @noRd
 #'
 #' @importFrom dplyr as_tibble tibble
 #' @importFrom purrr map
-#'
-#' @examples
 add_covariate <- function(covariate_list, input){
   input <- as_tibble(input)
   covariates <- as_tibble(purrr::map(covariate_list, ~draw_covariates(input, .x)),  .name_repair = "unique" )

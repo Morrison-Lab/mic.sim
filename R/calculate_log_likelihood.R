@@ -1,12 +1,4 @@
-#' Title
-#'
-#' @param possible_data
-#' @param verbose
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 calculate_log_likelihood = function(possible_data, verbose = 0){
   log_likelihood_obs <- possible_data %>%
     summarise(.by = obs_id, likelihood_i = sum(`P(c,y|t)`)) %>%

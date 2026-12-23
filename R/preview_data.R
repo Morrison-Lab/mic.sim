@@ -54,12 +54,12 @@ preview_data = function(data, title = "", y_min = NULL, y_max = NULL, ECOFF = NU
       geom_point(aes(x = t, y = right_bound), color = "black", data = . %>% filter(right_bound != Inf), alpha = 0.2) +
       ggtitle(title) + ylab(TeX(r'(MIC ($\mu$g/mL))')) + xlab("Time")
   }else if(covariate %in% colnames(data)){
-    data = data %>% rename(group = covariate)
+    data = data %>% rename(group = all_of(covariate))
 
     three_and_up = viridisLite::viridis(length(unique(data$group)) + 1 , option = "A")[-(length(unique(data$group)) + 1)]
     two = c("#0E3386", "#CC3433")
 
-    hex_colors = case_when(length(unique(data$group)) > 2 ~ three_and_up, TRUE ~ two)
+    hex_colors = if(length(unique(data$group)) > 2) three_and_up else two
 
     plot = data %>%
       ggplot() +
@@ -93,7 +93,7 @@ preview_data = function(data, title = "", y_min = NULL, y_max = NULL, ECOFF = NU
   plot = plot + #scale_y_continuous(labels = set_y_labels, breaks = function(limits) seq(floor(limits[1]), ceiling(limits[2]), by = 1), minor_breaks = NULL)
     scale_y_continuous( breaks = function(limits) seq(floor(limits[1]), ceiling(limits[2]), by = 1), minor_breaks = NULL, name = latex2exp::TeX(r'($\log_2$ MIC (Fold Scale))'),
                         sec.axis = sec_axis(
-                          trans = ~ ., # Transformation: multiply by 5
+                          transform = ~ ., # same positions; the labels are on the MIC scale
                           labels = set_y_labels,
                           name = TeX(r'(MIC (Logarithmic Spacing) [$\mu$g/mL])'),
                           breaks = function(limits) seq(floor(limits[1]), ceiling(limits[2]), by = 1)

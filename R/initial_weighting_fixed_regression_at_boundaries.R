@@ -5,10 +5,7 @@
 #' @param visible_data the data frame passed into the EM algorithm, at minimum consists of: an id column, a time column, left_bound, right_bound, low_con, and high_con
 #' @param ncomp number of components in the model being fitted, this weighting scheme only is valid for 2 component models
 #'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 initial_weighting_fixed_regression_at_boundaries = function(visible_data, ncomp, sd_parameter = 0.2){
 
   if(ncomp != 2){

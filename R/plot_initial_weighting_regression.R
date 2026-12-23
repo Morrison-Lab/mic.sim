@@ -1,11 +1,4 @@
-#' Title
-#'
-#' @param possible_data
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 plot_initial_weighting_regression = function(possible_data){
 if(!is.null(attr(possible_data, "plot_initial"))){
   if(!attr(possible_data, "plot_initial")){

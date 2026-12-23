@@ -1,21 +1,4 @@
-#' Title
-#'
-#' @param visible_data
-#' @param non_linear_term
-#' @param covariates
-#' @param pi_formula
-#' @param max_it
-#' @param ncomp
-#' @param tol_ll
-#' @param pi_link
-#' @param verbose
-#' @param model_coefficient_tolerance
-#' @param sd_initial
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 initial_weighting_fit_linear_model = function(visible_data, non_linear_term, covariates, pi_formula, max_it, ncomp, tol_ll, pi_link, verbose, model_coefficient_tolerance, sd_initial){
   visible_data %>%
     EM_algorithm(

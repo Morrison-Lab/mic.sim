@@ -1,33 +1,4 @@
-#' Title
-#'
-#' @param model
-#' @param approach
-#' @param degrees
-#' @param visible_data
-#' @param nfolds
-#' @param non_linear_term
-#' @param covariates
-#' @param pi_formula
-#' @param fixed_side
-#' @param extra_row
-#' @param ecoff
-#' @param max_it
-#' @param ncomp
-#' @param tol_ll
-#' @param pi_link
-#' @param verbose
-#' @param model_coefficient_tolerance
-#' @param maxiter_survreg
-#' @param initial_weighting
-#' @param sd_initial
-#' @param scale
-#' @param reruns_allowed
-#' @param max_out_break
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 single_cv_all = function(model = "surv",
                          approach = "full",
                          degrees,
@@ -52,34 +23,12 @@ single_cv_all = function(model = "surv",
                          reruns_allowed = 3,
                          max_out_break = FALSE) {
   for(i in 1:(1+reruns_allowed)){
-    message("CV for degrees", degrees, "; attempt", i)
+    if(verbose > 0){
+      message("CV for degrees ", paste(degrees, collapse = ", "), "; attempt ", i)
+    }
 
-    # fold_output = tibble(fold_likelihood = map_dbl(
-    #   1:nfolds,
-    #   ~ get_fold_likelihood_all_safe(#_safe_single_output(
-    #     model = model,
-    #     approach = approach,
-    #     .x,
-    #     visible_data = assign_folds(visible_data, nfolds),
-    #     degrees,
-    #     non_linear_term = non_linear_term,
-    #     covariates = covariates,
-    #     pi_formula = pi_formula,
-    #     fixed_side = fixed_side,
-    #     extra_row = extra_row,
-    #     ecoff = ecoff,
-    #     max_it = max_it,
-    #     ncomp = ncomp,
-    #     tol_ll = tol_ll,
-    #     pi_link = pi_link,
-    #     verbose = verbose,
-    #     model_coefficient_tolerance = model_coefficient_tolerance,
-    #     maxiter_survreg = maxiter_survreg,
-    #     initial_weighting = initial_weighting,
-    #     sd_initial = sd_initial,
-    #     scale = scale
-    #   )
-    # ))
+    # one assignment per attempt, so that every observation is held out exactly once
+    folded_data = assign_folds(visible_data, nfolds)
 
     placeholder = matrix(data = NaN, nrow = nfolds, ncol = 1)
 
@@ -88,7 +37,7 @@ single_cv_all = function(model = "surv",
         model = model,
         approach = approach,
         i = j,
-        visible_data = assign_folds(visible_data, nfolds),
+        visible_data = folded_data,
         degrees,
         non_linear_term = non_linear_term,
         covariates = covariates,
@@ -144,9 +93,14 @@ add_all_degrees_to_fold_likelihood = function(df, degrees, nfolds){
   map2_dfc(1:length(degrees), degrees, ~add_single_degree_to_fold_likelihood(df, .x, .y, nfolds))
 }
 
+# Balanced random assignment: fold sizes differ by at most one observation.
 assign_folds = function(visible_data, nfolds){
-  visible_data = visible_data %>% ungroup() %>% mutate(fold =
-                                                         sample(
-                                                           rep(1:nfolds, each = (
-                                                             ceiling(nrow(visible_data) / nfolds))), nrow(visible_data)))
+  n_obs = nrow(visible_data)
+  if(length(nfolds) != 1 || is.na(nfolds) || nfolds < 2 || nfolds > n_obs){
+    stop("nfolds must be a single number between 2 and the number of observations", call. = FALSE)
+  }
+  visible_data %>%
+    ungroup() %>%
+    mutate(fold = sample(rep_len(seq_len(nfolds), n_obs))) %>%
+    return()
 }

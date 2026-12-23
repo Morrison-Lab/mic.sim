@@ -4,16 +4,10 @@
 #'
 #' adds new columns with left and right censoring indicators, setting up the creation of a Surv object with interval2 format
 #'
-#' @param observed_value
-#' @param scale
-#'
-#' @return
-#' @keywords internal
+#' @noRd
 #'
 #' @importFrom dplyr mutate case_when
 #' @importFrom magrittr %>%
-#'
-#' @examples
 censor_values <-
   function(
     simulated_obs,

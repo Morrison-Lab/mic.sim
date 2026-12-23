@@ -3,8 +3,7 @@
 #' @param t time in decimal years since start_date
 #' @param start_date start date in decimal years
 #'
-#' @return
-#' @keywords internal
+#' @noRd
 #'
 #' @importFrom lubridate date_decimal is.Date
 #'

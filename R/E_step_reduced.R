@@ -1,16 +1,4 @@
-#' Title
-#'
-#' @param possible_data
-#' @param mu_models
-#' @param pi_model
-#' @param fixed_side
-#' @param extra_row
-#' @param ECOFF
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 E_step_reduced = function(possible_data, mu_models, pi_model, fixed_side, extra_row, ECOFF){
   possible_data %<>% calculate_density_obs_reduced(., mu_models, fixed_side, extra_row, ECOFF) %>%
     pi_model_predictions(., pi_model) %>%

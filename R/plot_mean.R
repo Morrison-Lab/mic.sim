@@ -162,7 +162,7 @@ readjust_scales_mean_plot = function(mean, x_axis_t_breaks, start_date){
 
   mean = mean + scale_y_continuous( breaks = function(limits) seq(floor(limits[1]), ceiling(limits[2]), by = 1), minor_breaks = NULL, name = latex2exp::TeX(r'($\log_2$ MIC (Fold Scale))'),
                                     sec.axis = sec_axis(
-                                      trans = ~ ., # Transformation: multiply by 5
+                                      transform = ~ ., # same positions; the labels are on the MIC scale
                                       labels = set_y_labels,
                                       name = TeX(r'(MIC (Logarithmic Spacing) [$\mu$g/mL])'),
                                       breaks = function(limits) seq(floor(limits[1]), ceiling(limits[2]), by = 1)

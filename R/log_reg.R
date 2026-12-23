@@ -34,74 +34,47 @@
 log_reg <- function(data, split_by = "ecoff", data_type, drug, date_col, date_type, first_year, s_breakpoint, r_breakpoint, ecoff, visual_split, k = NULL){
   #assume ecoff is by default "an MIC that is less than or equal to ecoff is WT"
   if(date_type == "decimal"){
-    df_temp = data %>% rename(t = date_col)
+    df_temp = data %>% rename(t = all_of(date_col))
   }else if(date_type == "date"){
-    df_temp = data %>% rename(date = date_col) %>%
+    df_temp = data %>% rename(date = all_of(date_col)) %>%
       mutate(t = decimal_date(date) - first_year) %>%
       suppressWarnings()
   } else if(date_type == "year"){
-    df_temp = data %>% rename(date = date_col) %>%
+    df_temp = data %>% rename(date = all_of(date_col)) %>%
       mutate(t = as.numeric(date) - first_year) %>%
       suppressWarnings()
   }else{
     stop("pick decimal or year", call. = FALSE)
   }
 
-  if(split_by == "S" | split_by == "s_breakpoint"){
-    if(!is.null(s_breakpoint)){
-      divider = case_when(grepl(pattern = "(\u2264)|(<=)|(=<)", x = s_breakpoint) ~ parse_number(as.character(s_breakpoint)),
-                          grepl(pattern = "(<)", x = s_breakpoint) & !grepl(pattern = "(\u2264)|(<=)|(=<)", x = s_breakpoint) ~ parse_number(as.character(s_breakpoint)) - 0.00001,
-                          TRUE ~ parse_number(as.character(s_breakpoint))
-      )
-    }else{
+  if(split_by %in% c("S", "s_breakpoint")){
+    if(is.null(s_breakpoint)){
       stop("split_by set to s_breakpoint and no s_breakpoint provided", call. = FALSE)
     }
-
-  }else if(split_by == "R" | split_by == "r_breakpoint"){
-    if(!is.null(r_breakpoint)){
-      divider = case_when(grepl(pattern = "(\u2265)|(>=)|(=>)", x = r_breakpoint) ~ parse_number(as.character(r_breakpoint)),
-                          grepl(pattern = "(>)", x = r_breakpoint) & !grepl(pattern = "(\u2265)|(>=)|(=>)", x = r_breakpoint) ~ parse_number(as.character(r_breakpoint)) + 0.00001,
-                          TRUE ~ parse_number(as.character(r_breakpoint))
-      )
-    }else{
+    log_divider = log2_upper_limit(s_breakpoint)
+  }else if(split_by %in% c("R", "r_breakpoint")){
+    if(is.null(r_breakpoint)){
       stop("split_by set to r_breakpoint and no r_breakpoint provided", call. = FALSE)
-
     }
+    log_divider = log2_lower_limit(r_breakpoint)
   }else if(split_by == "visual_split"){
-
-    if(!is.null(visual_split)){
-      divider = case_when(#grepl(pattern = "(\u2265)|(>=)|(=>)", x = visual_split) ~ parse_number(as.character(visual_split)),
-        grepl(pattern = "(<)", x =visual_split) & !grepl(pattern = "(\u2264)|(<=)|(=<)", x = visual_split) ~ parse_number(as.character(visual_split)) - 0.00001,
-        TRUE ~ parse_number(as.character(visual_split))
-      )
-    }else{
+    if(is.null(visual_split)){
       stop("split_by set to visual_split and no visual_split provided, either change split_by to s_breakpoint or r_breakpoint or ecoff or else provide a value for visual_split", call. = FALSE)
-
     }
+    log_divider = log2_upper_limit(visual_split)
   }else{
-
-    if(!is.null(ecoff)){
-      divider = case_when(#grepl(pattern = "(\u2265)|(>=)|(=>)", x = ecoff) ~ parse_number(as.character(ecoff)),
-        grepl(pattern = "(<)", x =ecoff) & !grepl(pattern = "(\u2264)|(<=)|(=<)", x = ecoff) ~ parse_number(as.character(ecoff)) - 0.00001,
-        TRUE ~ parse_number(as.character(ecoff))
-      )
-    }else{
+    if(is.null(ecoff)){
       stop("split_by set to ecoff and no ecoff provided, either change split_by to s_breakpoint or r_breakpoint or visual_split or else provide a value for ecoff", call. = FALSE)
-
     }
-
+    log_divider = log2_upper_limit(ecoff)
   }
 
-
-
-
-
-  # The split is compared against log2 MICs on both paths below.
-  log_divider = ceiling(log2(divider))
-
+  # log_divider is compared against log2 MICs on both paths below.
   if(data_type == "import"){
-    df = import_mics((data %>% select(all_of(drug))) %>%
-                       pull(drug)) %>%
+    df = import_mics(
+      mic_column = as.character(data[[drug[1]]]),
+      code_column = if(length(drug) > 1) data[[drug[2]]] else NULL
+    ) %>%
       tibble(., df_temp) %>%
       filter(!is.na(mic_column)) %>%
       mutate(
@@ -202,4 +175,24 @@ log_reg <- function(data, split_by = "ecoff", data_type, drug, date_col, date_ty
   }
 
 
+}
+
+# Tested MICs are two-fold dilutions, one unit apart on the log2 scale, but their
+# labels are rounded (0.12 for 0.125, 0.016 for 0.015625). Splits are therefore
+# compared with a margin well below one dilution step, so that "0.12" matches
+# both log2(0.12) and -3.
+log2_split_margin = 0.1
+
+# Upper limit on the log2 scale of the lower (susceptible or wild-type) side of a
+# split given as "<=8", "<8", "8" or 8. An MIC of 8 is above the split "<8".
+log2_upper_limit = function(split){
+  is_strict = grepl("<", split) & !grepl("(\u2264)|(<=)|(=<)", split)
+  log2(parse_number(as.character(split))) + ifelse(is_strict, -1, 1) * log2_split_margin
+}
+
+# Lower limit on the log2 scale of the upper (resistant) side of a split given as
+# ">=8", ">8", "8" or 8. An MIC of 8 is below the split ">8".
+log2_lower_limit = function(split){
+  is_strict = grepl(">", split) & !grepl("(\u2265)|(>=)|(=>)", split)
+  log2(parse_number(as.character(split))) + ifelse(is_strict, 1, -1) * log2_split_margin
 }
