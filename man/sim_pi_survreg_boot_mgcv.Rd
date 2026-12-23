@@ -24,7 +24,7 @@ sim_pi_survreg_boot_mgcv(
 \item{distr}{String, error distribution of the model}
 }
 \value{
-df with added columns lwr and upr
+df with added columns for the lower and upper limits of the band
 }
 \description{
 Draws coefficients from their approximate normal distribution and a new

@@ -87,6 +87,13 @@ labels cannot switch. The degrees of freedom of the mean curves stay at the
 values used in \code{fit}; the smoothness of the weight curve is selected
 again in every resample.
 
+The two methods suit different parameters. The observed-information intervals
+treat the smoothness of the weight curve as known, so they can be too narrow
+for the weight when the sample is small or when the weight changes quickly;
+the bootstrap repeats that choice and is the more cautious option there. The
+bootstrap leaves out the bias caused by smoothing, so for the means the
+observed-information intervals are usually the better choice.
+
 All intervals are symmetric on the scale of the linear predictor: log2 MIC
 for the means and logit for the weight, which is then transformed back, so
 the interval for a weight always lies between 0 and 1. Neither method

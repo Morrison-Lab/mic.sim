@@ -11,7 +11,7 @@
 #' @param nSims Numeric, number of simulated responses
 #' @param distr String, error distribution of the model
 #'
-#' @return df with added columns lwr and upr
+#' @return df with added columns for the lower and upper limits of the band
 #' @keywords internal
 #'
 #' @importFrom stats vcov

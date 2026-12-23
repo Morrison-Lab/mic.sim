@@ -16,7 +16,7 @@ sim_pi_survreg_boot(df, fit, alpha = 0.05, nSims = 10000)
 \item{nSims}{Numeric, number of simulated responses}
 }
 \value{
-df with added columns lwr and upr
+df with added columns for the lower and upper limits of the band
 }
 \description{
 Draws coefficients from their approximate normal distribution and a new

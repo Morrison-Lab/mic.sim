@@ -5,12 +5,9 @@
 #' Used for the prediction bands in plot_fm(). The covariance matrix is the one
 #' from the last M step, so component membership is treated as known.
 #'
-#' @param df Data frame of values at which bands are wanted
-#' @param fit Fitted mean model of one component
-#' @param alpha Numeric, one minus the coverage of the band
-#' @param nSims Numeric, number of simulated responses
+#' @inheritParams sim_pi_survreg_boot_mgcv
 #'
-#' @return df with added columns lwr and upr
+#' @return df with added columns for the lower and upper limits of the band
 #' @keywords internal
 #'
 sim_pi_survreg_boot = function (df, fit, alpha = 0.05, nSims = 10000){
