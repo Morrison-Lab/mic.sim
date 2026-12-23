@@ -196,3 +196,14 @@ test_that("log_reg() rejects a missing split", {
       paste("no", split_by, "provided"))
   }
 })
+
+test_that("preview_data() colors a covariate with two or more levels", {
+  dat = sim_two_component_data(n = 60)
+  for(n_levels in 2:4){
+    dat$site = rep_len(letters[seq_len(n_levels)], nrow(dat))
+    built = quiet(ggplot2::ggplot_build(preview_data(dat, covariate = "site")))
+    drawn = unique(unlist(lapply(built$data, function(layer) layer$colour)))
+    expect_length(drawn, n_levels)
+  }
+  expect_error(preview_data(dat, covariate = "ward"), "name of a column")
+})

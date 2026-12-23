@@ -12,7 +12,6 @@
 #'
 #' @return The component-mean function to use.
 #' @noRd
-#' @noRd
 resolve_mean_function = function(mean_function, mean_function_missing, dots){
   old_name = "E[X|T,C]"
   if (old_name %in% names(dots)) {
