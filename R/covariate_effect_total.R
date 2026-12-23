@@ -2,16 +2,10 @@
 #'
 #' uses model.matrix to
 #'
-#' @param data_tibble
-#' @param covariate_effect_vector
-#'
-#' @return
-#' @keywords internal
+#' @noRd
 #'
 #' @importFrom dplyr select starts_with
 #' @importFrom magrittr %>%
-#'
-#' @examples
 covariate_effect_total <- function(data_tibble, covariate_effect_vector){
 
   f <- data_tibble %>%

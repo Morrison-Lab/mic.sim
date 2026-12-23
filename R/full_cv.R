@@ -1,34 +1,4 @@
-#' Title
-#'
-#' @param model
-#' @param approach
-#' @param max_degree
-#' @param degree_sets
-#' @param visible_data
-#' @param nfolds
-#' @param non_linear_term
-#' @param covariates
-#' @param pi_formula
-#' @param fixed_side
-#' @param extra_row
-#' @param ecoff
-#' @param max_it
-#' @param ncomp
-#' @param tol_ll
-#' @param pi_link
-#' @param verbose
-#' @param model_coefficient_tolerance
-#' @param maxiter_survreg
-#' @param initial_weighting
-#' @param sd_initial
-#' @param scale
-#' @param reruns_allowed
-#' @param max_out_break
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 full_cv = function(
     model = "surv",
     approach = "full",

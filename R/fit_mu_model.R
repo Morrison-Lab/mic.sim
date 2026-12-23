@@ -7,10 +7,7 @@
 #' @param mu_formula formula being used to fit the model for mu, should contain a Surv object for an outcome and any covariates of interest, accepts pspline and other arguments to survreg
 #' @param maxiter_survreg maximum number of iterations for survreg to fit the model
 #'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 fit_mu_model = function(possible_data, pred_comp, mu_formula, maxiter_survreg = 30){
   mu = possible_data %>% filter(`P(C=c|y,t)` > 0 & c == pred_comp) %>%
     mutate(`P(C=c|y,t)` =  paste0(`P(C=c|y,t)`) %>% as.numeric) %>%

@@ -51,12 +51,7 @@ check_scale_and_var = function(output) {
 
 
 
-  fitted_comp = case_when(
-    is.null(output$fixed_side) ~ 1:output$ncomp,!is.null(output$fixed_side) &&
-      output$fixed_side == "RC" ~ 1,!is.null(output$fixed_side) &&
-      output$fixed_side == "LC" ~ 2,
-    TRUE ~ -1
-  ) %>% unique
+  fitted_comp = fitted_components(output$ncomp, output$fixed_side)
 
 
   scale_df = tibble(scale = map_dbl(output$mu_model, get_scale), fitted_comp) %>% mutate(range)

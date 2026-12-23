@@ -13,7 +13,7 @@
 #' @param max_degree Numeric, must be an integer > 0. Highest value to test in cross validation for degrees (polynomial) or degrees of freedom (pspline) for mu model(s).
 #' @param degree_sets String: "independent" or "matched", if using cross validation to select appropriate degrees (polynomial) or degrees of freedom (pspline) for mu model(s), whether to test a grid of all possible combinations("independent") or fix the degrees of the components to match ("matched")
 #' @param visible_data Data frame, data including the left and right bound of the MICs (use import_mics_with_metadata to format correctly) and any covariates (including the non-linear term)
-#' @param nfolds Numeric, number of folds for the cross validation to select appropriate degrees (polynomial) or degrees of freedom (pspline) for mu model(s)
+#' @param nfolds Numeric, number of folds for the cross-validation that selects the degrees (polynomial) or degrees of freedom (pspline) of the mu model(s). Observations are assigned to folds at random once for each attempt, so each one is held out exactly once.
 #' @param non_linear_term String, non-linear term to be included in the model. Variable in the pspline term in the pspline model or in the polynomial term in the polynomial model.
 #' @param covariates String, covariates to be included in mu model aside from the non-linear term.
 #' @param pi_formula Formula, for the component weight model. Model is fit using mgcv's gam function. Nonlinear terms include s() and lo(). Basis of s() function can be changed using bs argument to s(). Use c == "2" for the left side of the formula.
@@ -100,10 +100,17 @@ fit_EM = function(model = "pspline", #"polynomial",
                   scale = NULL,
                   reruns_allowed = 3,
                   max_out_break = FALSE) {
-  ##check here if approach is reduced but fixed side is null then we have a problem
- if(model == "pspline"){
-   model = "surv"
- }
+  if(!approach %in% c("full", "reduced")){
+    stop("Values for approach are 'full' and 'reduced'", call. = FALSE)
+  }
+  # checked before cross-validation, where the error would be caught in every fold
+  if(approach == "reduced" && (is.null(fixed_side) || !fixed_side %in% c("RC", "LC"))){
+    stop("If using reduced model, supply a value for fixed_side ('RC' or 'LC') and consider extra_row", call. = FALSE)
+  }
+
+  if(model == "pspline"){
+    model = "surv"
+  }
 
    if (is.null(pre_set_degrees)) {
     cv_results_intermediate = full_cv(
@@ -143,6 +150,9 @@ fit_EM = function(model = "pspline", #"polynomial",
       ) %>%
       arrange(desc(log_likelihood))
 
+    if(all(is.na(cv_results$log_likelihood))){
+      warning("Cross-validation failed for every degree set tested: in each one, at least one fold did not produce a likelihood. The model is fitted with the first degree set, which was not selected by cross-validation. This approach may not suit the data; see cv_results.", call. = FALSE)
+    }
 
 
     mu_formula = write_all_formulas(non_linear_term,
@@ -155,8 +165,6 @@ fit_EM = function(model = "pspline", #"polynomial",
     mu_formula = write_all_formulas(non_linear_term, pre_set_degrees, covariates, model)
     cv_results = NULL
   }
-  ##add a choice here between full and reduced models FIX
-
   if(approach == "full"){
     output = EM_algorithm(
       visible_data = visible_data,
@@ -181,9 +189,11 @@ fit_EM = function(model = "pspline", #"polynomial",
       n_models = 100,
       seed = NULL,
       randomize = "all",
+      non_linear_term = non_linear_term,
+      covariates = covariates,
       scale = scale
     )
-  }else if(approach == "reduced" & !is.null(fixed_side)){
+  }else{
     output = EM_algorithm_reduced(fixed_side = fixed_side,
                                   extra_row = extra_row,
                                   ecoff = ecoff,
@@ -210,8 +220,6 @@ fit_EM = function(model = "pspline", #"polynomial",
                                   covariates = covariates,
                                   scale = scale
     )
-  }else{
-    stop("Values for approach are 'full' and 'reduced', if using reduced model, supply a value for fixed_side (RC or LC) and consider extra_row", call. = FALSE)
   }
 
   output$cv_results = cv_results

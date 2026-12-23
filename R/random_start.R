@@ -1,14 +1,6 @@
-#' Title
-#'
-#' @param visible_data
-#' @param ncomp
-#' @param sd_parameter
 #' @param randomize either "all" (default), "mu", "sigma", "pi"
 #'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 random_start = function(visible_data, ncomp, sd_parameter = 0.2, n_models, randomize){
 
   low_con = visible_data$low_con %>% unique

@@ -1,19 +1,10 @@
 #' draw_epsilon
 #'
-#' @param n
-#' @param t_dist
-#' @param pi
-#' @param mean_function
-#' @param sd_vector
-#'
-#' @return
-#' @keywords internal
+#' @noRd
 #'
 #' @importFrom dplyr tibble mutate inner_join
 #' @importFrom magrittr %>%
 #' @importFrom purrr map as_vector
-#'
-#' @examples
 draw_epsilon <- function(n = 100,
                                  t_dist = function(n){runif(n, min = 0, max = 1)},
                                  pi = function(t) {z <- 0.5 + 0.2 * t

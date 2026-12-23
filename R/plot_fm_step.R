@@ -1,18 +1,4 @@
-#' Title
-#'
-#' @param pi_model_new
-#' @param mu_models_new
-#' @param ncomp
-#' @param possible_data
-#' @param prior_step_plot
-#' @param i
-#' @param mu_models_old
-#' @param pi_model_old
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 plot_fm_step = function(pi_model_new, mu_models_new, ncomp, possible_data, prior_step_plot = FALSE, i, mu_models_old = NULL, pi_model_old = NULL){
 
   data.plot = possible_data %>% mutate(cens =

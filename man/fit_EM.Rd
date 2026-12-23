@@ -45,7 +45,7 @@ fit_EM(
 
 \item{visible_data}{Data frame, data including the left and right bound of the MICs (use import_mics_with_metadata to format correctly) and any covariates (including the non-linear term)}
 
-\item{nfolds}{Numeric, number of folds for the cross validation to select appropriate degrees (polynomial) or degrees of freedom (pspline) for mu model(s)}
+\item{nfolds}{Numeric, number of folds for the cross-validation that selects the degrees (polynomial) or degrees of freedom (pspline) of the mu model(s). Observations are assigned to folds at random once for each attempt, so each one is held out exactly once.}
 
 \item{non_linear_term}{String, non-linear term to be included in the model. Variable in the pspline term in the pspline model or in the polynomial term in the polynomial model.}
 

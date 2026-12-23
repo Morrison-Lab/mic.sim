@@ -19,8 +19,10 @@
 #'   \code{\link{EM_algorithm}} (likelihood, model, possible_data, pi_model,
 #'   mu_model, steps, converge, ncomp, prior_step_models, sd_initial,
 #'   mu_formula), where mu_model contains the model for the estimated component
-#'   only, plus fixed_side, extra_row, ecoff, and ECOFF (the ecoff on the log2
-#'   scale, or NA).
+#'   only, plus fixed_side, extra_row, ecoff, ECOFF (the ecoff on the log2
+#'   scale, or NA), and fixed_mass (for each interval the fixed component is
+#'   allowed to produce, its total posterior weight and its estimated
+#'   probability within its tested range).
 #' @export
 #'
 EM_algorithm_reduced = function(
@@ -109,7 +111,12 @@ EM_algorithm_reduced = function(
         break #if wrapping into an M-step function, add list to list of outputs, then check between steps
       }
 
-      pi_model_new = fit_mgcv_pi_model(pi_formula = pi_formula, pi_link = pi_link, possible_data = possible_data)
+      pi_model_new = fit_mgcv_pi_model_safe_reformat(pi_formula = pi_formula, pi_link = pi_link, possible_data = possible_data)
+
+      if(check_error(pi_model_new)){
+        converge = "NO"
+        break
+      }
 
       if(i > 1){
         model_coefficient_checks_results = model_coefficient_checks(mu_models_new, pi_model_new, prior_iteration$mu_models_old, prior_iteration$pi_model_old, model_coefficient_tolerance, ncomp-1)
@@ -185,14 +192,9 @@ EM_algorithm_reduced = function(
     }
 
 
-    ####group 149 to 173
-    if(i > 1){
-      if(i == max_it & !((abs(check_ll) < tol_ll) & model_coefficient_checks_results)){
-        converge = "iterations"
-      }
-    }
-
-    if(i == 1 & i == max_it & is.na(converge)){
+    # converge is still NA only if the loop ran to max_it without breaking, so a
+    # failure in the last allowed iteration keeps its own status
+    if(is.na(converge)){
       converge = "iterations"
     }
 
@@ -222,26 +224,27 @@ EM_algorithm_reduced = function(
         fixed_side = fixed_side,
         extra_row = extra_row,
         ecoff = ecoff,
-        ECOFF =  ECOFF
+        ECOFF =  ECOFF,
+        fixed_mass = fixed_component_mass(possible_data, fixed_side, extra_row, ECOFF)
       )
     )
   }
 }
 
 
-ecoff_into_log = function(ecoff, visible_data){  if(!is.na(ecoff)){
-  if(is.character(ecoff)){
-    ECOFF = readr::parse_number(as.character(ecoff)) %>% log2() %>% round()
-  }else{
-    ECOFF = log2(ecoff) %>% round()
-  }
-  if((ECOFF > max(visible_data$left_bound)) | (ECOFF < min(visible_data$right_bound))){
+ecoff_into_log = function(ecoff, visible_data){
+  ECOFF = ecoff_to_log2(ecoff)
+  if(!is.na(ECOFF) && ((ECOFF > max(visible_data$left_bound)) | (ECOFF < min(visible_data$right_bound)))){
     warning("ecoff is outside the range of the data, will not split anything", call. = FALSE)
   }
-
-}else{
-  ECOFF = NA
-}
   return(ECOFF)
 }
 
+# Fitting and cross-validation must use the same cutoff, including the rounding
+# (an ecoff of 0.12 stands for 0.125, i.e. -3 on the log2 scale).
+ecoff_to_log2 = function(ecoff){
+  if(is.na(ecoff)){
+    return(NA_real_)
+  }
+  readr::parse_number(as.character(ecoff)) %>% log2() %>% round() %>% return()
+}
