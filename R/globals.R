@@ -41,8 +41,10 @@ utils::globalVariables(c(
   "low_cons",
   "lwr",
   "m_step_check",
+  "mass",
   "mic",
   "mic_column",
+  "n_intervals",
   "n_tot",
   "nwt",
   "obs_id",
@@ -64,6 +66,7 @@ utils::globalVariables(c(
   "pi_2_ub",
   "pi_se",
   "prelim",
+  "range_weight",
   "proportion",
   "repeats",
   "resistant",
@@ -81,6 +84,7 @@ utils::globalVariables(c(
   "V3",
   "values",
   "var_check",
+  "weight",
   "wt",
   "x"
 ))

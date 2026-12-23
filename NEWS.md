@@ -16,6 +16,9 @@ This is the first version prepared for CRAN.
 * Data on the MIC scale now give the same fit as data on the log2 scale.
 * `maxiter_survreg` is now passed to `survival::survreg()`.
 * In `log_reg()`, a split such as `"<8"` no longer counts an MIC of 8 as below the split, and rounded concentrations such as 0.12 and 0.016 are matched to the right dilution.
+* Reduced models with `ecoff` or `extra_row` now estimate how the fixed component is spread over the intervals it can produce.
+  Before, each of those intervals had probability 1, so the component's probabilities added up to more than 1, which overstated its weight and narrowed the other component.
+  Reduced models without either argument are unchanged.
 * Cross-validation of a reduced model now rounds `ecoff` on the log2 scale in the same way as the model fit.
 
 ## Other bug fixes

@@ -8,7 +8,8 @@ calculate_fold_likelihood_all = function(testing_set,
                                          ecoff = NA,
                                          ncomp = 2,
                                          converge,
-                                         max_out_break = FALSE) {
+                                         max_out_break = FALSE,
+                                         fixed_mass = NULL) {
   if (converge == "NO") {
     return(NaN)
   } else{
@@ -26,7 +27,8 @@ calculate_fold_likelihood_all = function(testing_set,
           trained_pi_model,
           fixed_side = fixed_side,
           extra_row = extra_row,
-          ECOFF = ECOFF
+          ECOFF = ECOFF,
+          fixed_mass = fixed_mass
         ) %>% return()
       } else if (ncomp == 1) {
         calculate_fold_likelihood.single_comp(testing_set,
@@ -48,10 +50,11 @@ calculate_fold_likelihood.full = function(testing_set, trained_mu_model, trained
     calculate_log_likelihood(.) %>% return()
 }
 
-calculate_fold_likelihood.reduced = function(testing_set, trained_mu_model, trained_pi_model, fixed_side, extra_row, ECOFF){
+calculate_fold_likelihood.reduced = function(testing_set, trained_mu_model, trained_pi_model, fixed_side, extra_row, ECOFF, fixed_mass){
+  fixed_mass = predict_fixed_mass(testing_set, fixed_mass, fixed_side, extra_row, ECOFF)
   testing_set %>% add_obs_id() %>% reframe(.by = everything(),
                                            c = as.character(1:2)) %>%
-    calculate_density_obs_reduced(., trained_mu_model, fixed_side, extra_row, ECOFF) %>%
+    calculate_density_obs_reduced(., trained_mu_model, fixed_side, extra_row, ECOFF, fixed_mass) %>%
     pi_model_predictions(., trained_pi_model) %>%
     calculate_new_weights(.) %>%
     calculate_log_likelihood(.) %>% return()

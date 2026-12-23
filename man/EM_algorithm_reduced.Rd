@@ -89,8 +89,10 @@ A list with the same elements as the output of
   \code{\link{EM_algorithm}} (likelihood, model, possible_data, pi_model,
   mu_model, steps, converge, ncomp, prior_step_models, sd_initial,
   mu_formula), where mu_model contains the model for the estimated component
-  only, plus fixed_side, extra_row, ecoff, and ECOFF (the ecoff on the log2
-  scale, or NA).
+  only, plus fixed_side, extra_row, ecoff, ECOFF (the ecoff on the log2
+  scale, or NA), and fixed_mass (for each interval the fixed component is
+  allowed to produce, its total posterior weight and its estimated
+  probability within its tested range).
 }
 \description{
 Fits a two-component mixture model to interval-censored log2 MIC data using

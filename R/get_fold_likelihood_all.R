@@ -97,7 +97,7 @@ get_fold_likelihood_all = function(model = "surv",
     stop("Use 'full' or 'reduced' for approach", call. = FALSE)
   }
 
-  calculate_fold_likelihood_all(testing_set, trained_mu_model = trained_model$mu_model, trained_pi_model = trained_model$pi_model, approach = approach, fixed_side = fixed_side, extra_row = extra_row, ecoff = ecoff, ncomp = ncomp, converge = trained_model$converge, max_out_break = max_out_break) %>%
+  calculate_fold_likelihood_all(testing_set, trained_mu_model = trained_model$mu_model, trained_pi_model = trained_model$pi_model, approach = approach, fixed_side = fixed_side, extra_row = extra_row, ecoff = ecoff, ncomp = ncomp, converge = trained_model$converge, max_out_break = max_out_break, fixed_mass = trained_model$fixed_mass) %>%
     return()  ###MAY NEED TO FIX THIS TOO
 
 }

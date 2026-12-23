@@ -19,8 +19,10 @@
 #'   \code{\link{EM_algorithm}} (likelihood, model, possible_data, pi_model,
 #'   mu_model, steps, converge, ncomp, prior_step_models, sd_initial,
 #'   mu_formula), where mu_model contains the model for the estimated component
-#'   only, plus fixed_side, extra_row, ecoff, and ECOFF (the ecoff on the log2
-#'   scale, or NA).
+#'   only, plus fixed_side, extra_row, ecoff, ECOFF (the ecoff on the log2
+#'   scale, or NA), and fixed_mass (for each interval the fixed component is
+#'   allowed to produce, its total posterior weight and its estimated
+#'   probability within its tested range).
 #' @export
 #'
 EM_algorithm_reduced = function(
@@ -222,7 +224,8 @@ EM_algorithm_reduced = function(
         fixed_side = fixed_side,
         extra_row = extra_row,
         ecoff = ecoff,
-        ECOFF =  ECOFF
+        ECOFF =  ECOFF,
+        fixed_mass = fixed_component_mass(possible_data, fixed_side, extra_row, ECOFF)
       )
     )
   }
