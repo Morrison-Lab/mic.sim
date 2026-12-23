@@ -47,17 +47,17 @@ test_that("observed covariance is the inverse Hessian of the observed log-likeli
   n = nrow(data)
   k = length(coef(fit$mu_model[[1]]))
   l = length(coef(fit$mu_model[[2]]))
-  log_lik = function(theta){
+  observed_log_likelihood = function(theta){
     eta = drop(design %*% theta)
     prob = function(mean, sd){pnorm(data$right_bound, mean, sd) - pnorm(data$left_bound, mean, sd)}
     p = plogis(eta[2 * n + 1:n])
     sum(log((1 - p) * prob(eta[1:n], exp(theta[k + 1])) + p * prob(eta[n + 1:n], exp(theta[k + l + 2]))))
   }
   theta = mixture_coefficients(fit)
-  expect_equal(log_lik(theta), tail(fit$likelihood$loglikelihood, 1), tolerance = 1e-6)
+  expect_equal(observed_log_likelihood(theta), tail(fit$likelihood$loglikelihood, 1), tolerance = 1e-6)
   # poly() coefficients are on very different scales, so step sizes follow the SEs
   step = sqrt(diag(observed_covariance(fit)))
-  hessian = optimHess(theta, log_lik, control = list(parscale = step, fnscale = -1, ndeps = rep(1e-2, length(theta))))
+  hessian = optimHess(theta, observed_log_likelihood, control = list(parscale = step, fnscale = -1, ndeps = rep(1e-2, length(theta))))
   numeric_se = sqrt(rowSums((design %*% solve(-hessian)) * design))
   analytic_se = sqrt(rowSums((design %*% observed_covariance(fit)) * design))
   expect_equal(analytic_se, numeric_se, tolerance = 2e-3)
@@ -172,4 +172,25 @@ test_that("unsupported input gives an error", {
   stopped = parametric
   stopped$converge = "iterations"
   expect_warning(mixture_ci(stopped, newdata), "before converging")
+})
+
+test_that("plot_fm() bands use the corrected standard errors", {
+  bands = get_two_comp_ci(spline)
+  ci = mixture_ci(spline, data.frame(t = unique(bands$t)))
+  expect_equal(bands$c1pred_se[1:300], ci$se[1:300])
+  expect_equal(unname(bands$c2pred_ub[1:300]), ci$estimate[301:600] + 1.96 * ci$se[301:600])
+  expect_s3_class(suppressMessages(plot_fm(spline)), "patchwork")
+})
+
+test_that("plot bands fall back to the last M step with a warning", {
+  newdata = data.frame(t = c(1, 5, 9))
+  failed = spline
+  failed$converge = "NO"
+  expect_warning(se <- plot_standard_errors(failed, newdata), "too narrow")
+  expect_equal(unname(unlist(se)), unname(last_m_step_se(spline, newdata)))
+  # a reduced model has no mixture intervals, so only the weight SE is returned
+  reduced = spline
+  reduced$fixed_side = "RC"
+  expect_no_warning(se <- plot_standard_errors(reduced, newdata))
+  expect_length(se$pi_2, 3)
 })

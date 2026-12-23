@@ -1,0 +1,3 @@
+# gam is the class of a fitted mgcv model
+[default.extend-words]
+gam = "gam"
