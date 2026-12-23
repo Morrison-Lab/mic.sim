@@ -48,22 +48,22 @@ log_reg <- function(data, split_by = "ecoff", data_type, drug, date_col, date_ty
   }
 
   if(split_by %in% c("S", "s_breakpoint")){
-    if(is.null(s_breakpoint)){
+    if(is.null(s_breakpoint) || is.na(s_breakpoint)){
       stop("split_by set to s_breakpoint and no s_breakpoint provided", call. = FALSE)
     }
     log_divider = log2_upper_limit(s_breakpoint)
   }else if(split_by %in% c("R", "r_breakpoint")){
-    if(is.null(r_breakpoint)){
+    if(is.null(r_breakpoint) || is.na(r_breakpoint)){
       stop("split_by set to r_breakpoint and no r_breakpoint provided", call. = FALSE)
     }
     log_divider = log2_lower_limit(r_breakpoint)
   }else if(split_by == "visual_split"){
-    if(is.null(visual_split)){
+    if(is.null(visual_split) || is.na(visual_split)){
       stop("split_by set to visual_split and no visual_split provided, either change split_by to s_breakpoint or r_breakpoint or ecoff or else provide a value for visual_split", call. = FALSE)
     }
     log_divider = log2_upper_limit(visual_split)
   }else{
-    if(is.null(ecoff)){
+    if(is.null(ecoff) || is.na(ecoff)){
       stop("split_by set to ecoff and no ecoff provided, either change split_by to s_breakpoint or r_breakpoint or visual_split or else provide a value for ecoff", call. = FALSE)
     }
     log_divider = log2_upper_limit(ecoff)

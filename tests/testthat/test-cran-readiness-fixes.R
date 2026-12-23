@@ -8,6 +8,7 @@ test_that("assign_folds() holds out every observation exactly once, in balanced 
   expect_true(all(table(folded$fold) %in% 2:3))
   expect_error(assign_folds(tibble::tibble(x = 1:3), 5), "nfolds")
   expect_error(assign_folds(tibble::tibble(x = 1:3), 1), "nfolds")
+  expect_error(assign_folds(tibble::tibble(x = 1:5), 2.9), "whole number")
 })
 
 test_that("single_cv_all() uses one fold assignment for all folds of an attempt", {
@@ -180,4 +181,15 @@ test_that("log_reg(data_type = 'import') accepts a separate column of signs", {
   # ">8" is above an ecoff of 8
   expect_equal(fit(c("mic", "sign"))$y, as.numeric(raw$mic == 8))
   expect_equal(fit(c("mic", "sign"))$y, fit("combined")$y)
+})
+
+test_that("log_reg() rejects a missing split", {
+  raw = data.frame(mic = c("1", "2"), t = 1:2)
+  for(split_by in c("ecoff", "visual_split", "s_breakpoint", "r_breakpoint")){
+    expect_error(
+      log_reg(raw, split_by = split_by, data_type = "import", drug = "mic",
+              date_col = "t", date_type = "decimal", ecoff = NA, visual_split = NA,
+              s_breakpoint = NA, r_breakpoint = NA),
+      paste("no", split_by, "provided"))
+  }
 })

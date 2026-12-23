@@ -96,8 +96,8 @@ add_all_degrees_to_fold_likelihood = function(df, degrees, nfolds){
 # Balanced random assignment: fold sizes differ by at most one observation.
 assign_folds = function(visible_data, nfolds){
   n_obs = nrow(visible_data)
-  if(length(nfolds) != 1 || is.na(nfolds) || nfolds < 2 || nfolds > n_obs){
-    stop("nfolds must be a single number between 2 and the number of observations", call. = FALSE)
+  if(length(nfolds) != 1 || is.na(nfolds) || nfolds %% 1 != 0 || nfolds < 2 || nfolds > n_obs){
+    stop("nfolds must be a single whole number between 2 and the number of observations", call. = FALSE)
   }
   visible_data %>%
     ungroup() %>%
