@@ -66,13 +66,16 @@ test_that("fit_EM() checks approach and fixed_side before cross-validation", {
   expect_error(fit_EM(visible_data = dat, approach = "partial"), "approach")
 })
 
-test_that("fit_EM() stops when cross-validation fails for every degree set", {
+test_that("fit_EM() warns when cross-validation fails for every degree set", {
   dat = sim_two_component_data(n = 50)
   local_mocked_bindings(get_fold_likelihood_all_safe = function(...) NaN)
 
-  expect_error(
-    quiet(fit_EM(visible_data = dat, max_degree = 3, nfolds = 2, verbose = 0)),
+  local_mocked_bindings(EM_algorithm = function(...) list())
+
+  expect_warning(
+    fit <- fit_EM(visible_data = dat, max_degree = 3, nfolds = 2, verbose = 0),
     "Cross-validation failed for every degree set")
+  expect_true(all(is.na(fit$cv_results$log_likelihood)))
 })
 
 test_that("EM_algorithm() returns when the first M step fails", {

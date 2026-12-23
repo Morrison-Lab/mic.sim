@@ -7,8 +7,8 @@ This is the first version prepared for CRAN.
 * Cross-validation in `fit_EM()` now assigns the folds once per attempt, so every observation is held out exactly once.
   Before, new folds were drawn for each held-out set, which made it repeated random subsampling.
   The degrees of freedom selected for a given seed can change.
-* `fit_EM()` now stops with an error if cross-validation fails for every degree set.
-  Before, it silently used the first one.
+* `fit_EM()` now gives a warning if cross-validation fails for every degree set.
+  It still fits the first one, as before, so that `cv_results` can be inspected.
 * `fit_EM()` now uses `non_linear_term` and `covariates` when it computes the initial weights for a full model.
   Before, a time term not named `"t"` caused an error, and covariates were left out of the starting values.
 * Convergence now requires the changes in the log-likelihood and in the component-weight coefficients to be small in both directions.

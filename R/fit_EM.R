@@ -151,7 +151,7 @@ fit_EM = function(model = "pspline", #"polynomial",
       arrange(desc(log_likelihood))
 
     if(all(is.na(cv_results$log_likelihood))){
-      stop("Cross-validation failed for every degree set tested: in each one, at least one fold did not produce a likelihood. Try fewer folds, a smaller max_degree, or the reduced approach, or supply pre_set_degrees.", call. = FALSE)
+      warning("Cross-validation failed for every degree set tested: in each one, at least one fold did not produce a likelihood. The model is fitted with the first degree set, which was not selected by cross-validation. This approach may not suit the data; see cv_results.", call. = FALSE)
     }
 
 
