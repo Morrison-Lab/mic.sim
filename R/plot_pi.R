@@ -19,7 +19,7 @@ plot_pi = function(output, df, start_date, add_log_reg, ecoff, s_breakpoint, r_b
   pi_bounds = tibble(t = seq(0, max(output$possible_data$t), len = 300),
                      pi2 = predict(output$pi_model, newdata = data.frame(t = t), type = "response"),
                      pi1 = 1 - pi2,
-                     pi_se = predict(output$pi_model, newdata = data.frame(t = t), se.fit = TRUE)$se.fit,
+                     pi_se = plot_standard_errors(output, tibble(t = t))$pi_2,
                      pi_1_lp = logit(1 - predict(output$pi_model, newdata = data.frame(t = t), type = "response")),
                      pi_2_lp = predict(output$pi_model, newdata = data.frame(t = t)),
                      pi_1_lb = inverse_logit(pi_1_lp - (1.96 * pi_se)),
