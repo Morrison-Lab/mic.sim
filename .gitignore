@@ -15,3 +15,5 @@ misc/Final Report Additions*
 _quarto/*
 !_quarto/_freeze/
 altdoc/freeze.rds
+# reproducers testthat writes when a test fails
+tests/testthat/_problems/

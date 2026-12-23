@@ -2,6 +2,13 @@
 
 This is the first version prepared for CRAN.
 
+## New features
+
+* New `mixture_ci()` gives confidence intervals for the component means and mixing weight that allow for unknown component membership.
+  It has cluster-robust and bootstrap options.
+* `plot_fm()` uses these standard errors for its confidence bands.
+  The bands are wider than before when the components overlap.
+
 ## Changes that can alter results
 
 * Cross-validation in `fit_EM()` now assigns the folds once per attempt, so every observation is held out exactly once.

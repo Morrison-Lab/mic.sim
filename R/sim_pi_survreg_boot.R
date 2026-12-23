@@ -1,14 +1,15 @@
-#' Title
+#' Simulate Prediction Bands for a Component
 #'
-#' @param df
-#' @param fit
-#' @param alpha
-#' @param nSims
+#' Draws coefficients from their approximate normal distribution and a new
+#' response for every draw, and returns quantiles of the simulated responses.
+#' Used for the prediction bands in plot_fm(). The covariance matrix is the one
+#' from the last M step, so component membership is treated as known.
 #'
-#' @return
+#' @inheritParams sim_pi_survreg_boot_mgcv
+#'
+#' @return df with added columns for the lower and upper limits of the band
 #' @keywords internal
 #'
-#' @examples
 sim_pi_survreg_boot = function (df, fit, alpha = 0.05, nSims = 10000){
   distr = fit$dist
 

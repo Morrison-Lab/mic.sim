@@ -226,17 +226,45 @@ check_comp_conv = function(models){
 }
 
 get_two_comp_ci = function(output){
-  tibble(t = rep(seq(0, max(output$possible_data$t), len = 300), 2)) %>%
+  new_t = tibble(t = seq(0, max(output$possible_data$t), len = 300))
+  se = plot_standard_errors(output, new_t)
+  tibble(t = rep(new_t$t, 2)) %>%
     mutate(
-      c1pred = predict(output$mu_model[[1]], tibble(t), se = T)$fit,
-      c1pred_se = predict(output$mu_model[[1]], tibble(t), se = T)$se.fit,
+      c1pred = predict(output$mu_model[[1]], tibble(t)),
+      c1pred_se = rep(se$mu_1, 2),
       c1pred_lb = c1pred - 1.96 * c1pred_se,
       c1pred_ub = c1pred + 1.96 * c1pred_se,
-      c2pred = predict(output$mu_model[[2]], tibble(t), se = T)$fit,
-      c2pred_se = predict(output$mu_model[[2]], tibble(t), se = T)$se.fit,
+      c2pred = predict(output$mu_model[[2]], tibble(t)),
+      c2pred_se = rep(se$mu_2, 2),
       c2pred_lb = c2pred - 1.96 * c2pred_se,
       c2pred_ub = c2pred + 1.96 * c2pred_se,
     ) %>% return()}
+
+# Standard errors for the confidence bands, on the linear predictor scale. Full
+# two-component models use mixture_ci(), which allows for unknown component
+# membership; where that is not available, the standard errors of the last M step
+# are used instead.
+plot_standard_errors = function(output, newdata){
+  last_m_step = function(){
+    list(mu_1 = rep(NA_real_, nrow(newdata)), mu_2 = rep(NA_real_, nrow(newdata)), pi_2 = as.numeric(predict(output$pi_model, newdata = newdata, se.fit = TRUE)$se.fit))
+  }
+  if(!is.null(output$fixed_side)){
+    return(last_m_step())
+  }
+  tryCatch({
+    ci = suppressWarnings(mixture_ci(output, newdata))
+    split(ci$se, ci$parameter)
+  }, error = function(e){
+    warning("Confidence bands treat component membership as known and may be too narrow: ", conditionMessage(e), call. = FALSE)
+    out = last_m_step()
+    for(k in 1:2){
+      if(!check_comp_conv(output$mu_model[[k]])){
+        out[[paste0("mu_", k)]] = predict(output$mu_model[[k]], newdata, se.fit = TRUE)$se.fit
+      }
+    }
+    out
+  })
+}
 
 offset_time_as_date_in_df = function(df, start_date){
   df %>% mutate(t = offset_time_as_date(t, start_date)) %>% return()

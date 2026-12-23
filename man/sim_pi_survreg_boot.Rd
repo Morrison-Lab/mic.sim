@@ -2,14 +2,26 @@
 % Please edit documentation in R/sim_pi_survreg_boot.R
 \name{sim_pi_survreg_boot}
 \alias{sim_pi_survreg_boot}
-\title{Title}
+\title{Simulate Prediction Bands for a Component}
 \usage{
 sim_pi_survreg_boot(df, fit, alpha = 0.05, nSims = 10000)
 }
 \arguments{
-\item{nSims}{}
+\item{df}{Data frame of values at which bands are wanted}
+
+\item{fit}{Fitted mean model of one component}
+
+\item{alpha}{Numeric, one minus the coverage of the band}
+
+\item{nSims}{Numeric, number of simulated responses}
+}
+\value{
+df with added columns for the lower and upper limits of the band
 }
 \description{
-Title
+Draws coefficients from their approximate normal distribution and a new
+response for every draw, and returns quantiles of the simulated responses.
+Used for the prediction bands in plot_fm(). The covariance matrix is the one
+from the last M step, so component membership is treated as known.
 }
 \keyword{internal}
