@@ -30,7 +30,7 @@ import_mics_with_metadata(
 
 \item{combination_agent}{Numerical, if the MIC is not a combination agent, 0. If combination agent must be separated by '/', use 1 to select the value before the '/', or 2 for the value after. Recommend a value where log2(value) is an integer.}
 
-\item{log_reg_value}{Logical, TRUE if a column for logistic regression model should be included in output (MICs with `>` will be doubled, MICs with `<`, `<=`, or `≤` are halved)}
+\item{log_reg_value}{Logical, TRUE if a column (lr_column) for a logistic regression model should be included in the output. It holds the reported MIC, doubled for right-censored values (those reported with a "greater than" sign).}
 
 \item{scale}{String, "log" if MIC value should be converted to log2 scale (preferred for subsequent fitting of the model using the EM algorithm)}
 

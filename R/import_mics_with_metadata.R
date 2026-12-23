@@ -10,7 +10,7 @@
 #' @param metadata_columns Vector of column names (as strings) for covariates to be included in the data frame produced
 #' @param code_column String, name of column containing any symbols for MICs (if data is in a 2 column format)
 #' @param combination_agent Numerical, if the MIC is not a combination agent, 0. If combination agent must be separated by '/', use 1 to select the value before the '/', or 2 for the value after. Recommend a value where log2(value) is an integer.
-#' @param log_reg_value Logical, TRUE if a column for logistic regression model should be included in output (MICs with `>` will be doubled, MICs with `<`, `<=`, or `≤` are halved)
+#' @param log_reg_value Logical, TRUE if a column (lr_column) for a logistic regression model should be included in the output. It holds the reported MIC, doubled for right-censored values (those reported with a "greater than" sign).
 #' @param scale String, "log" if MIC value should be converted to log2 scale (preferred for subsequent fitting of the model using the EM algorithm)
 #' @param round Set to true if log2(MIC values) are integers, but decimal MIC values are rounded (e.g. 0.12 in place of 0.125)
 #' @param include_mic_bounds Logical, if TRUE includes left and right boundaries of interval on MIC scale (in addition to on log2 scale if scale is "log")
