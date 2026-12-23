@@ -30,7 +30,7 @@ import_mics_with_metadata(
 
 \item{combination_agent}{Numerical, if the MIC is not a combination agent, 0. If combination agent must be separated by '/', use 1 to select the value before the '/', or 2 for the value after. Recommend a value where log2(value) is an integer.}
 
-\item{log_reg_value}{Logical, TRUE if a column for logistic regression model should be included in output (MICs with `>` will be doubled, MICs with `<`, `<=`, or `≤` are halved)}
+\item{log_reg_value}{Logical, TRUE if a column (lr_column) for a logistic regression model should be included in the output. It holds the reported MIC, doubled for right-censored values (those reported with a "greater than" sign).}
 
 \item{scale}{String, "log" if MIC value should be converted to log2 scale (preferred for subsequent fitting of the model using the EM algorithm)}
 
@@ -38,11 +38,11 @@ import_mics_with_metadata(
 
 \item{include_mic_bounds}{Logical, if TRUE includes left and right boundaries of interval on MIC scale (in addition to on log2 scale if scale is "log")}
 
-\item{low_con}{Numerical, the lowest concentration tested, specify on the same scale as the data. If left null and concentration_by_covariate table is not supplied, will be set based on the data}
+\item{low_con}{Numerical, the lowest concentration tested, specify on the MIC scale (it is converted to log2 along with the data when scale is "log"). If left null and concentration_by_covariate table is not supplied, will be set based on the data}
 
-\item{high_con}{Numerical, the highest concentration tested, specify on the same scale as the data. If left null and concentration_by_covariate table is not supplied, will be set based on the data}
+\item{high_con}{Numerical, the highest concentration tested, specify on the MIC scale (it is converted to log2 along with the data when scale is "log"). If left null and concentration_by_covariate table is not supplied, will be set based on the data}
 
-\item{concentration_by_covariate}{Data frame. Table, columns "low_con" and "high_con" are matched to data using covariates. Include one row for each combination of covariates.}
+\item{concentration_by_covariate}{Data frame with columns "low_con" and "high_con" (the lowest and highest tested concentrations, on the MIC scale) and the covariates used to match them to data. Include one row for each combination of covariates.}
 }
 \value{
 A tibble with one row per observation and columns obs_id,

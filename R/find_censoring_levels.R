@@ -1,11 +1,4 @@
-#' Title
-#'
-#' @param visible_data
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 find_censoring_levels = function(visible_data){
 
   prelim_cens_check <- visible_data %>%

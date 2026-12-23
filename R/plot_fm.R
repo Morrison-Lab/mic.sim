@@ -246,7 +246,7 @@ get_two_comp_ci = function(output){
 # are used instead.
 plot_standard_errors = function(output, newdata){
   last_m_step = function(){
-    list(mu_1 = NULL, mu_2 = NULL, pi_2 = as.numeric(predict(output$pi_model, newdata = newdata, se.fit = TRUE)$se.fit))
+    list(mu_1 = rep(NA_real_, nrow(newdata)), mu_2 = rep(NA_real_, nrow(newdata)), pi_2 = as.numeric(predict(output$pi_model, newdata = newdata, se.fit = TRUE)$se.fit))
   }
   if(!is.null(output$fixed_side)){
     return(last_m_step())

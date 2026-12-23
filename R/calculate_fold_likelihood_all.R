@@ -1,20 +1,4 @@
-#' Title
-#'
-#' @param testing_set
-#' @param trained_mu_model
-#' @param trained_pi_model
-#' @param approach
-#' @param fixed_side
-#' @param extra_row
-#' @param ecoff
-#' @param ncomp
-#' @param converge
-#' @param max_out_break
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 calculate_fold_likelihood_all = function(testing_set,
                                          trained_mu_model,
                                          trained_pi_model,
@@ -34,7 +18,7 @@ calculate_fold_likelihood_all = function(testing_set,
       if (approach == "full" & ncomp > 1) {
         calculate_fold_likelihood.full(testing_set, trained_mu_model, trained_pi_model) %>% return()
       } else if (approach == "reduced" & !is.null(fixed_side)) {
-        ECOFF = readr::parse_number(as.character(ecoff)) %>% log2()
+        ECOFF = ecoff_to_log2(ecoff)
 
         calculate_fold_likelihood.reduced(
           testing_set,

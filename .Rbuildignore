@@ -15,3 +15,5 @@
 ^altdoc$
 ^_quarto$
 ^_typos\.toml$
+^cran-comments\.md$
+^CRAN-SUBMISSION$

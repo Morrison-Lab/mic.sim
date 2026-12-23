@@ -1,17 +1,21 @@
-#' Title
+#' Simulate Prediction Bands for a Component (mgcv Models)
 #'
-#' @param df
-#' @param fit
-#' @param alpha
-#' @param nSims
-#' @param distr
+#' Draws coefficients from their approximate normal distribution and a new
+#' response for every draw, and returns quantiles of the simulated responses.
+#' Used for the prediction bands in plot_fm(). The covariance matrix is the one
+#' from the last M step, so component membership is treated as known.
 #'
-#' @return
+#' @param df Data frame of values at which bands are wanted
+#' @param fit Fitted mean model of one component
+#' @param alpha Numeric, one minus the coverage of the band
+#' @param nSims Numeric, number of simulated responses
+#' @param distr String, error distribution of the model
+#'
+#' @return df with added columns lwr and upr
 #' @keywords internal
 #'
 #' @importFrom stats vcov
 #'
-#' @examples
 sim_pi_survreg_boot_mgcv = function (df, fit, alpha = 0.05, nSims = 10000, distr = "gaussian")
 {
   #out <- predict(fit, newdata = df, type = "quantile", p = 0.5)

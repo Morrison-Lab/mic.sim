@@ -1,31 +1,4 @@
-#' Title
-#'
-#' @param model
-#' @param approach
-#' @param i
-#' @param visible_data
-#' @param degrees
-#' @param non_linear_term
-#' @param covariates
-#' @param pi_formula
-#' @param fixed_side
-#' @param extra_row
-#' @param ecoff
-#' @param max_it
-#' @param ncomp
-#' @param tol_ll
-#' @param pi_link
-#' @param verbose
-#' @param model_coefficient_tolerance
-#' @param maxiter_survreg
-#' @param initial_weighting
-#' @param sd_initial
-#' @param scale
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 get_fold_likelihood_all = function(model = "surv",
                                    approach = "full",
                                    i,

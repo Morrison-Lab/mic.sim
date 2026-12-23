@@ -11,9 +11,9 @@ Analyze minimum inhibitory concentration (MIC) data: import or simulate data, vi
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/ajmichaelucd/mic.sim}
-  \item \url{https://ajmichaelucd.github.io/mic.sim/}
-  \item Report bugs at \url{https://github.com/ajmichaelucd/mic.sim/issues}
+  \item \url{https://github.com/ucdavis/mic.sim}
+  \item \url{https://ucdavis.github.io/mic.sim/}
+  \item Report bugs at \url{https://github.com/ucdavis/mic.sim/issues}
 }
 
 }

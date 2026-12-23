@@ -21,14 +21,7 @@
 #' c("categorical", 0.2, 0.2, 0.2, 0.2, 0.2),
 #' c("numeric", "uniform", 1, 10))
 #'
-#' @param input
-#' @param cov_list
-#'
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 draw_covariates <- function(input, cov_list){
   if(cov_list[1] == "numeric"){draw_numerical_covariate(input, cov_list)}
   else if(cov_list[1] == "categorical"){draw_categorical_covariate(input, cov_list)}

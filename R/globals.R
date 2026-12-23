@@ -41,6 +41,7 @@ utils::globalVariables(c(
   "low_cons",
   "lwr",
   "m_step_check",
+  "mic",
   "mic_column",
   "n_tot",
   "nwt",

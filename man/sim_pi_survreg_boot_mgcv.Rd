@@ -2,7 +2,7 @@
 % Please edit documentation in R/sim_pi_survreg_boot_mgcv.R
 \name{sim_pi_survreg_boot_mgcv}
 \alias{sim_pi_survreg_boot_mgcv}
-\title{Title}
+\title{Simulate Prediction Bands for a Component (mgcv Models)}
 \usage{
 sim_pi_survreg_boot_mgcv(
   df,
@@ -13,9 +13,23 @@ sim_pi_survreg_boot_mgcv(
 )
 }
 \arguments{
-\item{distr}{}
+\item{df}{Data frame of values at which bands are wanted}
+
+\item{fit}{Fitted mean model of one component}
+
+\item{alpha}{Numeric, one minus the coverage of the band}
+
+\item{nSims}{Numeric, number of simulated responses}
+
+\item{distr}{String, error distribution of the model}
+}
+\value{
+df with added columns lwr and upr
 }
 \description{
-Title
+Draws coefficients from their approximate normal distribution and a new
+response for every draw, and returns quantiles of the simulated responses.
+Used for the prediction bands in plot_fm(). The covariance matrix is the one
+from the last M step, so component membership is treated as known.
 }
 \keyword{internal}

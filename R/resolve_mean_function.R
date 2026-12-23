@@ -11,7 +11,6 @@
 #' @param dots `list(...)` from the caller.
 #'
 #' @return The component-mean function to use.
-#' @keywords internal
 #' @noRd
 resolve_mean_function = function(mean_function, mean_function_missing, dots){
   old_name = "E[X|T,C]"

@@ -112,6 +112,9 @@ EM_algorithm = function(
 
     possible_data = add_scale(possible_data, attr(visible_data, "scale"))
 
+    # NULL until the first successful M step, so that a failure in the first
+    # iteration still returns a result instead of "object 'pi_model_new' not found"
+    pi_model_new = NULL
 
     for(i in 1:max_it){
       message_iteration_count(i, verbose)
@@ -217,14 +220,9 @@ EM_algorithm = function(
     }
 
 
-    ####group 149 to 173
-    if(i > 1){
-      if(i == max_it & !(abs(check_ll) < tol_ll & model_coefficient_checks_results)){
-        converge = "iterations"
-      }
-    }
-
-    if(i == 1 & i == max_it & is.na(converge)){
+    # converge is still NA only if the loop ran to max_it without breaking, so a
+    # failure in the last allowed iteration keeps its own status
+    if(is.na(converge)){
       converge = "iterations"
     }
 

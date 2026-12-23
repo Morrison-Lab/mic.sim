@@ -1,18 +1,10 @@
 #' component_mean
 #'
-#' @param n
-#' @param t_dist
-#' @param pi
-#' @param mean_function
-#'
-#' @return
-#' @keywords internal
+#' @noRd
 #'
 #' @importFrom dplyr tibble mutate inner_join case_when
 #' @importFrom magrittr %>%
 #' @importFrom purrr map as_vector map_chr
-#'
-#' @examples
 component_mean = function(
     n = 100,
     t_dist = function(n){runif(n, min = 0, max = 1)},

@@ -1,18 +1,11 @@
 #' import_mics
 #'
-#' @param mic_column
-#' @param code_column
-#' @param combination_agent
-#'
-#' @return
-#' @keywords internal
+#' @noRd
 #'
 #' @importFrom dplyr mutate case_when
 #' @importFrom magrittr %>%
 #' @importFrom stringr str_remove_all
 #' @importFrom readr parse_number
-#'
-#' @examples
 import_mics = function(mic_column, code_column = NULL, combination_agent = NULL, log_reg_value = FALSE, scale = "log", round = FALSE, include_mic_bounds = FALSE){
   # accept the same scale names as add_scale(), so "log2" or "fold" are logged too
   scale = normalize_scale(scale)

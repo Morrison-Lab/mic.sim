@@ -1,31 +1,15 @@
-#' Title
-#'
-#' @param possible_data
-#' @param ncomp
-#' @param mu_formula
-#' @param fixed_side
-#' @param maxiter_survreg
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 fit_all_mu_models = function(possible_data, ncomp, mu_formula, approach = NULL, fixed_side = NULL, maxiter_survreg = 30){
-  fitted_comp = case_when(
-    !is.null(approach) && approach == "full" ~ c(1:ncomp),
-    is.null(fixed_side) ~ c(1:ncomp),
-    !is.null(fixed_side) && fixed_side == "LC" ~ c(2),
-    !is.null(fixed_side) && fixed_side == "RC" ~ c(1),
-    TRUE ~ -1
-  ) %>% unique()
-  if(length(fitted_comp) == 1 && fitted_comp < 0){
-    stop("Invalid value of fixed side, use 'LC', 'RC', or 'NULL'", call. = FALSE)
+  fitted_comp = if(identical(approach, "full")){
+    seq_len(ncomp)
+  }else{
+    fitted_components(ncomp, fixed_side)
   }
   if(!is.list(mu_formula)){
     mu_formula = list(mu_formula)
   }
   if(length(mu_formula) < length(fitted_comp) && ((length(fitted_comp) %% length(mu_formula)) %% length(mu_formula)) == 0){
-    message("length of mu_formula is shorter than number of components, recycling mu_formula for all components")
+    # a single formula is reused for every component
     mu_formula = rep(mu_formula, (length(fitted_comp) / length(mu_formula)) )
   }
 
@@ -87,3 +71,15 @@ fit_all_mu_models.surv.split = function(possible_data, ncomp, mu_formula, maxite
 #     fit_all_mu_models.surv(possible_data, ncomp, mu_formula, maxiter_survreg) %>% return()
 #   }
 # }
+
+# Which components have their mean estimated: all of them, or the one that is
+# not on the fixed side in a reduced model.
+fitted_components = function(ncomp, fixed_side = NULL){
+  if(is.null(fixed_side)){
+    return(seq_len(ncomp))
+  }
+  if(!fixed_side %in% c("LC", "RC")){
+    stop("Invalid value of fixed side, use 'LC', 'RC', or 'NULL'", call. = FALSE)
+  }
+  if(fixed_side == "LC") 2 else 1
+}

@@ -1,11 +1,4 @@
-#' Title
-#'
-#' @param visible_data
-#'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 initial_weighting_staggered_weighting_by_distance_from_median_and_boundary  = function(visible_data){
   median_y = ifelse(median(visible_data$left_bound) < Inf & median(visible_data$left_bound) > -Inf, median(visible_data$left_bound), mean(c(visible_data$low_con[1], visible_data$high_con[1])))
   visible_data %>%

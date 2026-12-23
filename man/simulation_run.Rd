@@ -96,7 +96,7 @@ name still works when passed by name, with a deprecation warning.}
 
 \item{degree_sets}{String: "independent" or "matched", if using cross validation to select appropriate degrees (polynomial) or degrees of freedom (pspline) for mu model(s), whether to test a grid of all possible combinations("independent") or fix the degrees of the components to match ("matched")}
 
-\item{nfolds}{Numeric, number of folds for the cross validation to select appropriate degrees (polynomial) or degrees of freedom (pspline) for mu model(s)}
+\item{nfolds}{Numeric, number of folds for the cross-validation that selects the degrees (polynomial) or degrees of freedom (pspline) of the mu model(s). Observations are assigned to folds at random once for each attempt, so each one is held out exactly once.}
 
 \item{non_linear_term}{String, non-linear term to be included in the model. Variable in the pspline term in the pspline model or in the polynomial term in the polynomial model.}
 

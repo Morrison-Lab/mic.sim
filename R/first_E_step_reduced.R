@@ -1,26 +1,6 @@
-#' Title
-#'
-#' @param initial_weighting
-#' @param visible_data
-#' @param plot_visuals
-#' @param sd_initial
-#' @param ncomp
-#' @param non_linear_term
-#' @param covariates
-#' @param pi_formula
-#' @param max_it
-#' @param tol_ll
-#' @param pi_link
-#' @param model_coefficient_tolerance
-#' @param fixed_side
-#' @param extra_row
 #' @param ECOFF Numeric, highest value of the WT distribution on the log2 scale
-#' @param model
 #'
-#' @return
-#' @keywords internal
-#'
-#' @examples
+#' @noRd
 first_E_step_reduced = function(initial_weighting, visible_data, plot_visuals, sd_initial = 0.2, ncomp = 2, non_linear_term, covariates, pi_formula, max_it, tol_ll, pi_link, model_coefficient_tolerance, fixed_side, extra_row, ECOFF, model, verbose){
   if(initial_weighting == 1){
     possible_data = initial_weighting_reduced(visible_data = visible_data, fixed_side = fixed_side, extra_row = extra_row, ECOFF = ECOFF)
@@ -96,7 +76,7 @@ initial_weighting_reduced = function(visible_data, fixed_side, extra_row, ECOFF)
                                              right_bound != Inf & right_bound != high_con & c == "2"~ 0) #could mess with the cutoff to redefine which observations go in the abnormal group, e.g. new cutoff instead of right_bound == Inf could be left_bound  == ?
                     ###Also only works with scale == "log"
                   )}else{
-                    TRUE ~ errorCondition("fixed_side must be 'RC' or 'LC' and extra_row must be logical")
+                    stop("fixed_side must be 'RC' or 'LC' and extra_row must be logical", call. = FALSE)
                   }
   }else{
       if(fixed_side == "RC"){
